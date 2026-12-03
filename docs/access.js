@@ -29,8 +29,10 @@ window.ACCESS = {
   512: { // Oman
     // MacMap 2026 (HS 2022 line 080390000001, "other bananas fresh"); overrides TRAINS 2021 = 0%. NTM year 2020.
     mfn: "25% (MacMap 2026)", india: "25% (MFN, no preference)", philippines: null, ecuador: null,
-    ntm_count: "66 import requirements (MacMap, 2020)",
-    ntm_top: ["A210 Pesticide residue limits (MRLs), 4 measures", "A140 SPS import authorization, 4 measures", null],
+    ntm_count: "74 (66 on bananas + 8 on all goods; MacMap, NTM year 2020)",
+    ntm_top: ["SPS: A820 testing (11) + A210 pesticide residue limits (4): lab-tested, MRL-compliant fruit",
+              "TBT: B310/A310 labelling (1 + 5) + A330 packaging (3): Arabic labels, approved cartons",
+              "Licensing: A140 SPS import authorization (4) + B140 import authorization (1): permit before each shipment"],
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Sohar / Muscat, 40ft reefer, ~4–5 days sea",
   },
