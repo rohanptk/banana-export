@@ -5,9 +5,10 @@
 // Rivals compared: Philippines and Ecuador (top-2 by export similarity to India, see Step 2).
 // Routes are approximate reefer transit times; confirm with a freight forwarder.
 window.ACCESS = {
-  368: { // Iraq
-    mfn: null, india: null, philippines: null, ecuador: null,
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  368: { // Iraq: no tariff or NTM data in MacMap or TRAINS (checked 2026-12-03); not a WTO member
+    mfn: "not reported to MacMap/TRAINS", india: "not reported", philippines: "not reported", ecuador: "not reported",
+    ntm_count: "not reported to MacMap", ntm_top: ["Phytosanitary certificate from exporting country (standard for fresh fruit)", "Pesticide residue limits: use Oman/GCC MRLs as proxy", "Import permit via Ministry of Agriculture: confirm with importer"],
+    remedies: "None recorded (Iraq is not a WTO member)",
     route: "Mundra / JNPT → Umm Qasr (Basra), 40ft reefer, ~8–10 days sea",
   },
   784: { // United Arab Emirates
@@ -26,8 +27,11 @@ window.ACCESS = {
     route: "Mundra / JNPT → Dammam (Gulf) or Jeddah (Red Sea), 40ft reefer, ~6–10 days sea",
   },
   512: { // Oman
-    mfn: "0% (TRAINS 2021)", india: "0% (pays MFN, no preference)", philippines: "0% (pays MFN, no preference)", ecuador: "0% (pays MFN, no preference)",
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    // MacMap 2026 (HS 2022 line 080390000001, "other bananas fresh"); overrides TRAINS 2021 = 0%. NTM year 2020.
+    mfn: "25% (MacMap 2026)", india: "25% (MFN, no preference)", philippines: null, ecuador: null,
+    ntm_count: "66 import requirements (MacMap, 2020)",
+    ntm_top: ["A210 Pesticide residue limits (MRLs), 4 measures", "A140 SPS import authorization, 4 measures", null],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Sohar / Muscat, 40ft reefer, ~4–5 days sea",
   },
   860: { // Uzbekistan
