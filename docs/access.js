@@ -12,8 +12,9 @@ window.ACCESS = {
     route: "Mundra / JNPT → Umm Qasr (Basra), 40ft reefer, ~8–10 days sea",
   },
   784: { // United Arab Emirates
-    mfn: "0% (TRAINS 2021)", india: "0% (pays MFN, no preference)", philippines: "0% (pays MFN, no preference)", ecuador: "0% (pays MFN, no preference)",
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    // MacMap India→UAE: MFN 0%, no remedies, 115 measures. Rivals: MFN is already 0%, so no rival can pay less.
+    mfn: "0% (MacMap)", india: "0% (MFN)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
+    ntm_count: "115 (MacMap)", ntm_top: [null, null, null], remedies: "None (MacMap)",
     route: "Mundra / JNPT → Jebel Ali, 40ft reefer, ~4–6 days sea; re-export hub for GCC",
   },
   364: { // Iran
