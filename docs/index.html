@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Banana Export Plan</title>
+<style>
+:root{--bg:#FFF8E1;--card:#fff;--ink:#3E2C14;--mute:#7A6440;--line:#F0E2B6;--acc:#F5C518;--acc-ink:#8A6A00;--green:#4E7A27;--bad:#A0442A;--hi:#FFF1B8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}}
+:root[data-theme=dark]{--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:24px 16px 6px;max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center}
+header svg{flex:none}
+header h1{margin:0;font-size:clamp(20px,3.6vw,30px);line-height:1.2}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+nav{max-width:1240px;margin:auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:none;font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#3E2C14}
+nav button:focus-visible,button:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:8px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+aside{order:-1}
+@media (min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 290px}aside{order:0;position:sticky;top:12px;align-self:start}}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+section{border-top:5px solid var(--acc)}
+h2{margin:0 0 4px;font-size:20px}h2 span{color:var(--acc-ink);margin-right:6px}
+h4{margin:16px 0 6px}
+.q{color:var(--mute);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px}.kpi small{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+tr.top td{background:var(--hi)}tr.win td{font-weight:700}
+.scroll{overflow-x:auto}
+.bar{display:inline-block;height:10px;border-radius:5px;background:var(--acc);vertical-align:middle}
+.bar.in{background:var(--green)}
+td:has(.bar){text-align:left;width:40%}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
+input[type=number]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--acc-ink)}
+.row{display:flex;justify-content:space-between;gap:8px}
+button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:2px 4px 2px 0}
+button:hover{border-color:var(--acc-ink)}
+.next{margin-top:18px;background:var(--acc);border-color:var(--acc);color:#3E2C14;font-weight:600;padding:8px 14px}
+.note{font-size:12.5px;color:var(--mute)}
+.pos{color:var(--green)}.neg{color:var(--bad)}
+.pending{color:var(--bad);font-style:italic}
+aside h3{margin:0 0 8px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+aside dl{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 10px}
+aside dt{color:var(--mute)}aside dd{margin:0;text-align:right;font-weight:700}
+aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
+@media (max-width:999px){aside{padding:12px 16px}aside dl{grid-template-columns:auto 1fr auto 1fr;gap:4px 10px;font-size:14px}aside dd{text-align:left}aside .foot{display:none}}
+.flag{padding:8px 12px;border-radius:8px;background:var(--hi);border-left:4px solid var(--acc);margin-top:10px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M50 8c3 1 4 4 3 7-2 18-14 34-36 40-5 1-9 0-11-3 14-2 30-12 37-30 2-6 3-11 7-14z" fill="#F5C518" stroke="#8A6A00" stroke-width="2"/><path d="M50 8l3-4 3 2-3 5" fill="#4E7A27"/></svg>
+  <div>
+    <h1>Fresh Bananas from India: Export Business Model</h1>
+    <p>HS 080390 · All market evidence is from UN Comtrade (<span id="srcyr"></span>). Change the inputs and every tab recalculates.</p>
+  </div>
+</header>
+<nav role="tablist" aria-label="Plan steps" id="tabs"></nav>
+<div class="wrap">
+<main>
+
+<section id="s-product" role="tabpanel" data-t="1 Product">
+  <h2><span>1</span>Product &amp; code</h2>
+  <p class="q">What exactly are we exporting?</p>
+  <div class="kpis">
+    <div class="kpi"><small>HS (6-digit)</small><b>0803.90</b><small>Bananas, excl. plantains, fresh or dried</small></div>
+    <div class="kpi"><small>India ITC-HS</small><b>0803 90 10</b><small>Banana, fresh</small></div>
+    <div class="kpi"><small>Variety</small><b>G-9 Cavendish</b><small>Grand Naine, year-round harvest</small></div>
+    <div class="kpi"><small>Sourcing belt</small><b>Jalgaon · Anantapur</b><small>Maharashtra, Andhra Pradesh, Gujarat, Tamil Nadu</small></div>
+  </div>
+  <p class="note">0803.90 also includes dried bananas, a very small share of trade, so the 6-digit flows stand in for fresh bananas. Plantains (0803.10) are excluded.</p>
+</section>
+
+<section id="s-edge" role="tabpanel" data-t="2 Edge">
+  <h2><span>2</span>Edge: does India have one?</h2>
+  <p class="q">World export value, share, rank, competitiveness, price position and rivals.</p>
+  <div class="kpis" id="edgeKpis"></div>
+  <div class="grid2">
+    <div><h4>Top exporters, <span class="ly"></span> (USD M)</h4><div class="scroll" id="exporters"></div></div>
+    <div><h4>India's exports of 0803.90 (USD M)</h4><div id="series"></div>
+      <h4>Closest rivals: export similarity index</h4>
+      <div class="scroll"><table id="sim"></table></div>
+      <p class="note">ESI = Σ min(India's share, rival's share) over destination markets, ×100. Exporters under $50M are excluded. RCA = (banana share of India's exports) ÷ (banana share of world exports).</p>
+    </div>
+  </div>
+</section>
+
+<section id="s-market" role="tabpanel" data-t="3 Market">
+  <h2><span>3</span>Where: which market first?</h2>
+  <p class="q">Weighted scorecard over the 20 biggest importers plus every market where India already sells more than $5M (<span id="npool"></span> markets).</p>
+  <div class="grid2">
+    <div id="weights"></div>
+    <div>
+      <p class="note"><b>Scoring pattern.</b> Each indicator is min–max scaled to 0–1 across the pool. Import value is log-scaled so the USA does not swamp the rest. 5-year CAGR (2019→<span class="my"></span>) is clipped to −15%…+25% to tame tiny bases. India's share counts as a <i>plus</i>: it signals proven demand, buyer networks and SPS protocols already cleared. Proximity is the log of the great-circle distance from Mumbai to the market's main banana port, a proxy for freight cost and green-life risk; closer scores higher. Score = Σ weight × scaled indicator.</p>
+      <div><button data-p="base">Base weights</button><button data-p="premium">Alt A: premium price</button><button data-p="foothold">Alt B: foothold first</button><button data-p="volume">Alt C: big &amp; growing</button></div>
+    </div>
+  </div>
+  <div class="scroll"><table id="score"></table></div>
+  <p class="note">Market size = larger of the importer's reported imports and mirror data (exporters' shipments to it), because Iraq, Iran and the UAE under-report. * = growth base and latest year come from different sources. Highlighted rows = shortlist of 5.</p>
+  <h4>Robustness: rank of the shortlist under alternative weights</h4>
+  <div class="scroll"><table id="robust"></table></div>
+  <div class="flag" id="robustMsg"></div>
+</section>
+
+<section id="s-volume" role="tabpanel" data-t="4 Volume">
+  <h2><span>4</span>How much: volume in year 1</h2>
+  <p class="q">Bottom-up (capacity × season × price) checked against top-down (market imports × realistic share).</p>
+  <div class="grid2">
+    <div>
+      <label for="cpw">Capacity: containers a week (40ft reefer)</label><input type="number" id="cpw" value="2" min="0" step="0.5">
+      <label for="weeks">Season: weeks of supply in year 1 (1–52)</label><input type="number" id="weeks" value="40" min="1" max="52">
+      <label for="kgc">Net kg per container</label><input type="number" id="kgc" value="20000" min="1" step="500">
+      <label for="price">Price: FOB, USD/kg <button id="resetPrice" type="button">use market price</button></label><input type="number" id="price" min="0" step="0.01">
+      <label for="share">Realistic share of target market, % (top-down)</label><input type="number" id="share" value="5" min="0" step="0.5">
+      <p class="note">G-9 is harvested year-round. Export peaks run Oct–Mar, when Gulf demand is high and the Indian monsoon is not disrupting harvests. 40 weeks assumes a ramp-up in the first quarter.</p>
+    </div>
+    <div class="kpis" id="volKpis" style="align-content:start"></div>
+  </div>
+  <div class="flag" id="volMsg"></div>
+</section>
+
+<section id="s-money" role="tabpanel" data-t="5 Money &amp; risk">
+  <h2><span>5</span>Money &amp; risk</h2>
+  <p class="q">Unit cost, fixed costs, break-even, and a stress test.</p>
+  <div class="grid2">
+    <div>
+      <label for="cost">Cost per kg to FOB, USD (farm-gate + packhouse + carton + inland reefer)</label><input type="number" id="cost" value="0.30" min="0" step="0.01">
+      <label for="fixed">Fixed costs, USD/year (packhouse lease, staff, GlobalGAP/APEDA, buyer visits)</label><input type="number" id="fixed" value="60000" min="0" step="1000">
+      <p class="note">Cost inputs are business assumptions, not trade data. Export-grade G-9 farm-gate ≈ ₹12–16/kg (≈$0.15–0.19) plus about $0.10–0.12 for packing and inland logistics.</p>
+    </div>
+    <div class="kpis" id="moneyKpis" style="align-content:start"></div>
+  </div>
+  <h4>Stress test</h4>
+  <div class="scroll"><table id="stress"></table></div>
+</section>
+
+<section id="s-access" role="tabpanel" data-t="6 Access">
+  <h2><span>6</span>Access: can we get in, and the plan</h2>
+  <p class="q">Tariffs vs rivals, non-tariff measures, trade remedies, route, risks and fallback.</p>
+  <div id="accessBody"></div>
+</section>
+
+</main>
+<aside aria-live="polite">
+  <h3>Plan summary</h3>
+  <dl id="summary"></dl>
+  <p class="note foot" style="margin-top:12px">Updates live with every input on every tab.</p>
+</aside>
+</div>
+
+<script src="data.js"></script>
+<script src="access.js"></script>
+<script>
+const D = window.DATA, A = window.ACCESS || {}, $ = id => document.getElementById(id);
+const M = v => v >= 1e9 ? "$" + (v / 1e9).toFixed(1) + "B" : "$" + (v / 1e6).toFixed(1) + "M";
+const ok = v => Number.isFinite(v);
+const usd = v => !ok(v) ? "—" : (v < 0 ? "−$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US");
+const pct = (v, d = 1) => !ok(v) ? "—" : (v * 100).toFixed(d) + "%";
+const tons = kg => !ok(kg) ? "—" : Math.round(kg / 1000).toLocaleString("en-US") + " t";
+const clip = (x, a, b) => Math.min(b, Math.max(a, x));
+const kpis = list => list.map(k => `<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
+const pool = D.markets.pool, my = D.meta.market_year;
+document.querySelectorAll(".my").forEach(e => e.textContent = my);
+$("srcyr").textContent = "2019–" + my;
+
+// ---------- tabs (hash-routed so the deck can link to #market etc.) ----------
+const panels = [...document.querySelectorAll("[role=tabpanel]")];
+$("tabs").innerHTML = panels.map(p => `<button role="tab" id="tab-${p.id.slice(2)}" aria-controls="${p.id}">${p.dataset.t}</button>`).join("");
+const tabs = [...document.querySelectorAll("[role=tab]")];
+panels.forEach((p, i) => {
+  p.setAttribute("aria-labelledby", "tab-" + p.id.slice(2));
+  if (panels[i + 1]) p.insertAdjacentHTML("beforeend", `<button class="next" data-go="${panels[i + 1].id.slice(2)}">Next: ${panels[i + 1].dataset.t.replace(/^\d /, "")} →</button>`);
+});
+function show(id, focus) {
+  if (!panels.some(p => p.id === "s-" + id)) id = panels[0].id.slice(2);
+  panels.forEach(p => p.hidden = p.id !== "s-" + id);
+  tabs.forEach(t => { const on = t.id === "tab-" + id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+}
+const go = id => { if (location.hash !== "#" + id) history.pushState(null, "", "#" + id); show(id); scrollTo({ top: 0 }); };
+tabs.forEach((t, i) => {
+  t.onclick = () => go(panels[i].id.slice(2));
+  t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const j = (i + d + tabs.length) % tabs.length; go(panels[j].id.slice(2)); tabs[j].focus(); } };
+});
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+addEventListener("popstate", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+// ---------- Step 2: edge (static) ----------
+const E = D.edge, last = E.years[E.years.length - 1];
+document.querySelectorAll(".ly").forEach(e => e.textContent = last.year);
+const rcaY = Object.keys(E.rca).sort();
+$("edgeKpis").innerHTML = kpis([
+  ["India export value " + last.year, M(last.india_value), Math.round(last.india_kg / 1e6) + "k tonnes"],
+  ["World share", pct(last.share), "of " + M(last.world_value)],
+  ["World rank", "#" + last.rank, "among " + last.n_reporters + " reporters"],
+  ["RCA " + rcaY[1], E.rca[rcaY[1]].toFixed(2), "was " + E.rca[rcaY[0]].toFixed(2) + " in " + rcaY[0] + (E.rca[rcaY[1]] > 1 ? " · edge" : "")],
+  ["Unit value: India vs world", "$" + last.india_uv.toFixed(2) + " / $" + last.world_uv.toFixed(2), pct(last.india_uv / last.world_uv - 1, 0) + " vs world avg / kg"],
+]);
+const maxE = E.top_exporters[0].value;
+$("exporters").innerHTML = "<table>" + E.top_exporters.slice(0, 10).map(t =>
+  `<tr><td>${t.name}${t.re_export ? ' <span class="note">(re-export)</span>' : ""}</td><td><span class="bar ${t.code === 699 ? "in" : ""}" style="width:${110 * t.value / maxE}px"></span></td><td>${(t.value / 1e6).toFixed(0)}</td><td class="note">$${t.uv.toFixed(2)}/kg</td></tr>`).join("") + "</table>";
+const ser = D.india.series, maxS = Math.max(...Object.values(ser));
+$("series").innerHTML = "<table>" + Object.entries(ser).map(([y, v]) =>
+  `<tr><td>${y}</td><td><span class="bar in" style="width:${150 * v / maxS}px"></span></td><td>${(v / 1e6).toFixed(0)}</td></tr>`).join("") + "</table>";
+$("sim").innerHTML = "<tr><th>Rival</th><th>ESI</th><th>Overlap in</th></tr>" + E.similarity.slice(0, 5).map((s, i) =>
+  `<tr class="${i < 3 ? "top" : ""}"><td>${s.name}</td><td>${s.esi}</td><td class="note">${s.shared.join(", ")}</td></tr>`).join("");
+
+// ---------- Step 3: scorecard ----------
+const CRIT = [
+  { k: "value", label: "Import value (log)", f: m => Math.log10(m.imports) },
+  { k: "growth", label: "5-yr growth (CAGR)", f: m => clip(m.cagr, -0.15, 0.25) },
+  { k: "uv", label: "Unit value (USD/kg)", f: m => m.uv },
+  { k: "share", label: "India's current share", f: m => m.india_share },
+  { k: "dist", label: "Proximity to Mumbai", f: m => -Math.log10(m.dist_km) },
+];
+const PRESETS = { base: { value: 25, growth: 20, uv: 15, share: 20, dist: 20 }, premium: { value: 15, growth: 15, uv: 40, share: 15, dist: 15 },
+  foothold: { value: 15, growth: 15, uv: 10, share: 45, dist: 15 }, volume: { value: 35, growth: 35, uv: 10, share: 10, dist: 10 } };
+const NAMES = { base: "Base", premium: "Alt A premium", foothold: "Alt B foothold", volume: "Alt C big & growing" };
+const range = CRIT.map(c => { const v = pool.map(c.f); return [Math.min(...v), Math.max(...v)]; });
+function rank(w) {
+  const tot = CRIT.reduce((s, c) => s + w[c.k], 0) || 1;
+  return pool.map(m => ({ m, s: CRIT.reduce((s, c, i) => s + w[c.k] / tot * (c.f(m) - range[i][0]) / (range[i][1] - range[i][0]), 0) }))
+    .sort((a, b) => b.s - a.s);
+}
+$("weights").innerHTML = CRIT.map(c => `<label class="row" for="w_${c.k}"><span>${c.label}</span><b id="w_${c.k}v"></b></label><input type="range" id="w_${c.k}" min="0" max="100" step="5">`).join("");
+const setW = w => CRIT.forEach(c => $("w_" + c.k).value = w[c.k]);
+const getW = () => Object.fromEntries(CRIT.map(c => [c.k, +$("w_" + c.k).value]));
+document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { setW(PRESETS[b.dataset.p]); update(); });
+setW(PRESETS.base);
+
+// ---------- Step 4/5: plan maths ----------
+function plan(p) {
+  const kg = p.cpw * p.weeks * p.kgc, rev = kg * p.price, profit = rev - kg * p.cost - p.fixed, margin = p.price - p.cost;
+  return { kg, rev, profit, beKg: margin > 0 ? p.fixed / margin : Infinity };
+}
+const SCEN = [
+  ["Base case", {}],
+  ["S1 Price war: Philippine/Ecuador fruit undercuts, FOB −20%", { price: 0.8 }],
+  ["S2 Supply shock: TR4 / heat cuts volume −30%, cost +10%", { vol: 0.7, cost: 1.1 }],
+  ["S3 Combined: price −15%, volume −20%, cost +10%", { price: 0.85, vol: 0.8, cost: 1.1 }],
+];
+let chosenCode = null, priceTouched = false;
+$("price").addEventListener("input", () => priceTouched = true);
+$("resetPrice").onclick = () => { priceTouched = false; chosenCode = null; update(); };
+$("weeks").addEventListener("change", e => e.target.value = clip(+e.target.value || 1, 1, 52));
+const defaultPrice = m => +(m.india_uv || last.india_uv).toFixed(2);
+const num = id => Math.max(0, +$(id).value || 0);  // blank or negative inputs count as 0
+
+function update() {
+  const w = getW();
+  CRIT.forEach(c => $("w_" + c.k + "v").textContent = w[c.k]);
+  const r = rank(w), short = r.slice(0, 5), chosen = r[0].m, alt = r[1].m;
+  if (chosen.code !== chosenCode) { chosenCode = chosen.code; if (!priceTouched) $("price").value = defaultPrice(chosen); }
+  $("npool").textContent = pool.length;
+  $("score").innerHTML = "<tr><th>#</th><th>Market</th><th>Imports</th><th>CAGR</th><th>USD/kg</th><th>India share</th><th>Distance</th><th>Score</th></tr>" +
+    r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${i === 0 ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
+  // robustness: where does each shortlisted market land under every preset?
+  const ranks = Object.fromEntries(Object.keys(PRESETS).map(k => [k, rank(PRESETS[k]).map(x => x.m.code)]));
+  $("robust").innerHTML = "<tr><th>Market</th><th>Current</th>" + Object.keys(PRESETS).map(k => `<th>${NAMES[k]}</th>`).join("") + "</tr>" +
+    short.map((x, i) => `<tr class="${i === 0 ? "win" : ""}"><td>${x.m.name}</td><td>${i + 1}</td>` + Object.keys(PRESETS).map(k => `<td>${ranks[k].indexOf(x.m.code) + 1}</td>`).join("") + "</tr>").join("");
+  const pr = Object.keys(PRESETS).map(k => [k, ranks[k].indexOf(chosen.code) + 1]), worst = Math.max(...pr.map(x => x[1]));
+  const held = pr.filter(x => x[1] <= 3).length, weak = pr.filter(x => x[1] > 3).map(x => `${NAMES[x[0]]} (#${x[1]})`);
+  $("robustMsg").innerHTML = worst <= 3 ? `<b>${chosen.name}</b> stays in the top ${worst} under every weight set, so the choice is robust.`
+    : `<b>${chosen.name}</b> stays in the top 3 under ${held} of ${pr.length} weight sets but slips under ${weak.join(", ")}. ` +
+      `It wins on scale, growth and foothold, not on price per kg. Keep ${alt.name} as co-lead.`;
+
+  // volume & money
+  const p = { cpw: num("cpw"), weeks: clip(num("weeks"), 1, 52), kgc: num("kgc"), price: num("price"), cost: num("cost"), fixed: num("fixed") };
+  const base = plan(p), tdKg = chosen.kg * num("share") / 100, containers = p.cpw * p.weeks;
+  $("volKpis").innerHTML = kpis([
+    ["Bottom-up volume", tons(base.kg), Math.round(containers) + " containers"],
+    ["Top-down ceiling", tons(tdKg), num("share") + "% of " + Math.round(chosen.kg / 1e6) + "k t imports"],
+    ["Revenue, year 1", usd(base.rev), "at $" + p.price.toFixed(2) + "/kg FOB"],
+    ["Implied share of " + chosen.name, pct(base.kg / chosen.kg, 2), "of " + my + " imports"],
+  ]);
+  $("volMsg").innerHTML = !tdKg ? "Set a target share above 0% for the top-down check."
+    : base.kg <= tdKg ? `✔ Bottom-up volume is within the top-down ceiling (${pct(base.kg / tdKg, 0)} of it). The plan is credible.`
+    : `✖ Bottom-up volume is <b>${(base.kg / tdKg).toFixed(1)}×</b> the top-down ceiling. Cut containers/weeks or justify a higher share.`;
+
+  const beC = p.kgc ? base.beKg / p.kgc : Infinity, beOk = ok(beC);
+  $("moneyKpis").innerHTML = kpis([
+    ["Margin per kg", "$" + (p.price - p.cost).toFixed(2), p.price ? pct((p.price - p.cost) / p.price, 0) + " of price" : "—"],
+    ["Profit, year 1", `<span class="${base.profit >= 0 ? "pos" : "neg"}">${usd(base.profit)}</span>`, "after fixed costs"],
+    ["Break-even", beOk ? beC.toFixed(1) + " containers" : "never", beOk ? tons(base.beKg) + (p.cpw ? " ≈ " + (beC / p.cpw).toFixed(1) + " weeks" : "") : "price ≤ cost"],
+  ]);
+  const res = SCEN.map(([n, s]) => [n, plan({ ...p, price: p.price * (s.price || 1), cost: p.cost * (s.cost || 1), cpw: p.cpw * (s.vol || 1) })]);
+  const worstP = Math.min(...res.map(x => x[1].profit));
+  $("stress").innerHTML = "<tr><th>Scenario</th><th>Volume</th><th>Revenue</th><th>Profit</th></tr>" +
+    res.map(([n, x]) => `<tr class="${x.profit === worstP ? "win" : ""}"><td style="white-space:normal">${n}</td><td>${tons(x.kg)}</td><td>${usd(x.rev)}</td><td class="${x.profit >= 0 ? "pos" : "neg"}">${usd(x.profit)}</td></tr>`).join("");
+
+  // access
+  const a = A[chosen.code] || {}, P = v => v == null ? '<span class="pending">pending MacMap</span>' : v;
+  $("accessBody").innerHTML = `<div class="grid2"><div><h4>Tariff on 0803.90 into ${chosen.name}</h4><table>
+    <tr><th>Exporter</th><th>Applied tariff</th></tr><tr><td>MFN</td><td>${P(a.mfn)}</td></tr><tr><td>India (preferential)</td><td>${P(a.india)}</td></tr>
+    <tr><td>Philippines</td><td>${P(a.philippines)}</td></tr><tr><td>Ecuador</td><td>${P(a.ecuador)}</td></tr></table>
+    <h4>Non-tariff measures</h4><p>Count: ${P(a.ntm_count)}</p><ol>${(a.ntm_top || [null, null, null]).map(x => `<li>${P(x)}</li>`).join("")}</ol>
+    <p>Trade remedies: ${P(a.remedies)}</p></div>
+    <div><h4>Logistics route</h4><p>${a.route || '<span class="pending">route to be added</span>'}</p>
+    <h4>Key risks</h4><ul><li>Cold-chain break: green-life of 3–4 weeks at 13–14 °C; ripening losses</li><li>Price competition from the Philippines and Ecuador (top ESI rivals)</li><li>Pesticide MRL and SPS rejection at port</li><li>TR4 (Panama disease) supply shock in the sourcing belt</li><li>Payment and currency risk; use LC or ECGC cover</li></ul>
+    <h4>Alternative plan</h4><p>If ${chosen.name} stalls, redirect containers to <b>${alt.name}</b> (#2 on the scorecard, ${M(alt.imports)} imports, India share ${pct(alt.india_share)})${A[alt.code] ? ": " + A[alt.code].route : ""}.</p></div></div>`;
+
+  // summary
+  $("summary").innerHTML = `<dd class="big">${chosen.name}</dd>
+    <dt>Volume</dt><dd>${tons(base.kg)}</dd><dt>Containers</dt><dd>${Math.round(containers)}</dd>
+    <dt>Revenue</dt><dd>${usd(base.rev)}</dd><dt>Profit</dt><dd class="${base.profit >= 0 ? "pos" : "neg"}">${usd(base.profit)}</dd>
+    <dt>Break-even</dt><dd>${beOk ? beC.toFixed(1) + " cont." : "never"}</dd>
+    <dt>Worst-case profit</dt><dd class="${worstP >= 0 ? "pos" : "neg"}">${usd(worstP)}</dd><dt>Backup market</dt><dd>${alt.name}</dd>`;
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", update));
+update();
+</script>
+</body>
+</html>

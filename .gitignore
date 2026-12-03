@@ -1,0 +1,5 @@
+*.docx
+*.xlsx
+*.pptx
+text.txt
+__pycache__/
