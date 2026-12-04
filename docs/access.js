@@ -81,7 +81,7 @@ window.ACCESS = {
 };
 // EU members apply one common tariff (TRAINS 918: MFN 16% ad valorem equivalent of EUR 114/t). Ecuador pays less under the EU–Andean FTA.
 window.ACCESS[251] = { // France: MacMap 2026 (HS 2022), India → France, line 0803901100; NTM year 2026
-  mfn: "€114/t = 13.56% AVE (MacMap 2026)", india: "13.56% (MFN, no preference)", philippines: null, ecuador: null,
+  mfn: "€114/t = 13.56% AVE (MacMap 2026)", india: "13.56% (MFN, no preference)", philippines: "13.56% (MFN, no preference; MacMap)", ecuador: null,
   ntm_count: "35 (MacMap 2026)",
   ntm_top: ["SPS: A210 pesticide residue limits (2) + A840 inspection (1): MRL-compliant, inspected fruit",
             "TBT: B310 labelling (7) + B700 quality standard (1): EU marketing-standard labels",
