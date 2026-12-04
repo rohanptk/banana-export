@@ -78,10 +78,11 @@ for y in YEARS:
 rca = {}
 for y in (Y0, Y1):
     tot = by_reporter(f"total_exp_{y}")
-    common = [c for c in exp_world[y] if c in tot]
+    ex = by_reporter(f"exp_world_{y}")  # same-year only: carried-forward values would mix years
+    common = [c for c in ex if c in tot]
     if INDIA in common:
-        world_share = sum(exp_world[y][c][0] for c in common) / sum(tot[c][0] for c in common)
-        rca[y] = (exp_world[y][INDIA][0] / tot[INDIA][0]) / world_share
+        world_share = sum(ex[c][0] for c in common) / sum(tot[c][0] for c in common)
+        rca[y] = (ex[INDIA][0] / tot[INDIA][0]) / world_share
 
 ly = Y1 if exp_world[Y1] else Y1 - 1
 top_exporters = [dict(code=c, name=names.get(c, str(c)), value=v, kg=k, uv=v / k if k else None,
