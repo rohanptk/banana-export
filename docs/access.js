@@ -40,9 +40,16 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Sohar / Muscat, 40ft reefer, ~4–5 days sea",
   },
-  860: { // Uzbekistan: TRAINS 2021 lists both lines as "rate not available"
-    mfn: null, india: null, philippines: null, ecuador: null,
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  860: { // Uzbekistan: MacMap, India → Uzbekistan, line 0803901000, tariff year 2021 (HS 2017). Not a WTO member: "general tariff".
+    // MacMap: "No data available" for NTMs, so the three rows below are standard fresh-fruit requirements, not MacMap data.
+    mfn: "20%, min $0.20/kg = 28.18% AVE (MacMap 2021)",
+    india: "28.18% AVE (general tariff, no preference); the $0.20/kg floor binds at India's ~$0.42/kg ≈ 48% effective",
+    philippines: null, ecuador: null,
+    ntm_count: "Not reported to MacMap (no NTM data for Uzbekistan)",
+    ntm_top: ["SPS: phytosanitary certificate from India's NPPO (standard for fresh fruit; not MacMap data)",
+              "TBT: labelling and packaging per importer's contract (no MacMap data; confirm with buyer)",
+              "Licensing: import contract registration by the Uzbek importer (no MacMap data; confirm with buyer)"],
+    remedies: "None (MacMap)",
     route: "JNPT → Bandar Abbas, then reefer truck via Turkmenistan (INSTC), ~15–20 days door to door",
   },
   // MFN below: WITS/UNCTAD TRAINS applied MFN, HS 080390, partner = world, latest year (fetched 2026-12-04).
