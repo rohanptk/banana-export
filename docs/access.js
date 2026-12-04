@@ -73,8 +73,14 @@ window.ACCESS = {
   },
 };
 // EU members apply one common tariff (TRAINS 918: MFN 16% ad valorem equivalent of EUR 114/t). Ecuador pays less under the EU–Andean FTA.
-window.ACCESS[251] = { // France
-  mfn: "16% AVE of €114/t (TRAINS 2023, EU)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+window.ACCESS[251] = { // France: MacMap 2026 (HS 2022), India → France, line 0803901100; NTM year 2026
+  mfn: "€114/t = 13.56% AVE (MacMap 2026)", india: "13.56% (MFN, no preference)", philippines: null, ecuador: null,
+  ntm_count: "35 (MacMap 2026)",
+  ntm_top: ["SPS: A210 pesticide residue limits (2) + A840 inspection (1): MRL-compliant, inspected fruit",
+            "TBT: B310 labelling (7) + B700 quality standard (1): EU marketing-standard labels",
+            "Licensing: A140/A150 SPS authorisation (2 + 2) + E100 non-automatic licence (1)"],
+  remedies: "None (MacMap)",
   route: "Mundra / JNPT → Suez → Le Havre, 40ft reefer, ~22–26 days sea",
 };
-window.ACCESS[276] = { ...window.ACCESS[251], route: "Mundra / JNPT → Suez → Hamburg, 40ft reefer, ~25–28 days sea" }; // Germany
+// Germany: same EU tariff; national NTM count not looked up yet, so it stays unverified
+window.ACCESS[276] = { ...window.ACCESS[251], ntm_count: null, ntm_top: [null, null, null], route: "Mundra / JNPT → Suez → Hamburg, 40ft reefer, ~25–28 days sea" };

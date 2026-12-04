@@ -257,17 +257,20 @@ $("price").addEventListener("input", () => priceTouched = true);
 $("resetPrice").onclick = () => { priceTouched = false; chosenCode = null; update(); };
 $("weeks").addEventListener("change", e => e.target.value = clip(+e.target.value || 1, 1, 52));
 const defaultPrice = m => +(m.india_uv || last.india_uv).toFixed(2);
+const ACCESS_KEYS = ["mfn", "india", "philippines", "ecuador", "ntm_count", "remedies"];
+const verified = m => { const a = A[m.code]; return !!a && !a.blocked && ACCESS_KEYS.every(k => a[k] != null) && (a.ntm_top || []).every(x => x != null) && (a.ntm_top || []).length === 3; };
 const num = id => Math.max(0, +$(id).value || 0);  // blank or negative inputs count as 0
 
 function update() {
   const w = getW();
   CRIT.forEach(c => $("w_" + c.k + "v").textContent = w[c.k]);
-  const r = rank(w), short = r.slice(0, 5), open = r.filter(x => !(A[x.m.code] || {}).blocked);  // banned markets can't be picked
-  const chosen = open[0].m, alt = open[1].m;
+  // only markets with a complete, verified access profile can lead the plan; banned markets never
+  const r = rank(w), short = r.slice(0, 5), open = r.filter(x => !(A[x.m.code] || {}).blocked);
+  const chosen = r.find(x => verified(x.m)).m, alt = open.find(x => x.m !== chosen).m, top = open[0].m;
   if (chosen.code !== chosenCode) { chosenCode = chosen.code; if (!priceTouched) $("price").value = defaultPrice(chosen); }
   $("npool").textContent = pool.length;
   $("score").innerHTML = "<tr><th>#</th><th>Market</th><th>Imports</th><th>CAGR</th><th>USD/kg</th><th>India share</th><th>Distance</th><th>Score</th></tr>" +
-    r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${x.m === chosen ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}${(A[x.m.code] || {}).blocked ? ' <span class="neg">import ban</span>' : ""}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
+    r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${x.m === chosen ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}${(A[x.m.code] || {}).blocked ? ' <span class="neg">import ban</span>' : verified(x.m) ? "" : ' <span class="note">access not verified</span>'}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
   // robustness: where does each shortlisted market land under every preset?
   const ranks = Object.fromEntries(Object.keys(PRESETS).map(k => [k, rank(PRESETS[k]).map(x => x.m.code)]));
   $("robust").innerHTML = "<tr><th>Market</th><th>Current</th>" + Object.keys(PRESETS).map(k => `<th>${NAMES[k]}</th>`).join("") + "</tr>" +
@@ -275,7 +278,8 @@ function update() {
   const pr = Object.keys(PRESETS).map(k => [k, ranks[k].indexOf(chosen.code) + 1]), worst = Math.max(...pr.map(x => x[1]));
   const held = pr.filter(x => x[1] <= 3).length, weak = pr.filter(x => x[1] > 3).map(x => `${NAMES[x[0]]} (#${x[1]})`);
   const banned = short.filter(x => (A[x.m.code] || {}).blocked).map(x => `${x.m.name} scores in the top 5 but is excluded: ${A[x.m.code].blocked}. `).join("");
-  $("robustMsg").innerHTML = banned + (worst <= 3 ? `<b>${chosen.name}</b> stays in the top ${worst} under every weight set, so the choice is robust.`
+  const skipped = top !== chosen ? `${top.name} tops these weights, but its MacMap access profile is not yet verified, so the plan commits to the best market with cleared access: <b>${chosen.name}</b>. ` : "";
+  $("robustMsg").innerHTML = banned + skipped + (worst <= 3 ? `<b>${chosen.name}</b> stays in the top ${worst} under every weight set, so the choice is robust.`
     : `<b>${chosen.name}</b> stays in the top 3 under ${held} of ${pr.length} weight sets but slips under ${weak.join(", ")}. ` +
       `Its strengths are ${CRIT.filter((c, i) => (c.f(chosen) - range[i][0]) / (range[i][1] - range[i][0]) >= 0.6).map(c => c.label.replace(/ \(.*\)/, "")).join(", ")}. Keep ${alt.name} as co-lead.`);
 
