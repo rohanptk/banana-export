@@ -256,7 +256,9 @@ let chosenCode = null, priceTouched = false;
 $("price").addEventListener("input", () => priceTouched = true);
 $("resetPrice").onclick = () => { priceTouched = false; chosenCode = null; update(); };
 $("weeks").addEventListener("change", e => e.target.value = clip(+e.target.value || 1, 1, 52));
-const defaultPrice = m => +(m.india_uv || last.india_uv).toFixed(2);
+// India's own price into the market if it really trades there (≥1% share); else India's world-average FOB price.
+// (Token shipments give silly prices: India → France is a few tonnes at $1.75/kg.)
+const defaultPrice = m => +((m.india_share >= 0.01 && m.india_uv) || last.india_uv).toFixed(2);
 const ACCESS_KEYS = ["mfn", "india", "philippines", "ecuador", "ntm_count", "remedies"];
 const verified = m => { const a = A[m.code]; return !!a && !a.blocked && ACCESS_KEYS.every(k => a[k] != null) && (a.ntm_top || []).every(x => x != null) && (a.ntm_top || []).length === 3; };
 const num = id => Math.max(0, +$(id).value || 0);  // blank or negative inputs count as 0
