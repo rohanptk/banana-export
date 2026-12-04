@@ -20,9 +20,13 @@ window.ACCESS = {
     ntm_count: "115 (MacMap)", ntm_top: [null, null, null], remedies: "None (MacMap)",
     route: "Mundra / JNPT → Jebel Ali, 40ft reefer, ~4–6 days sea; re-export hub for GCC",
   },
-  364: { // Iran
-    mfn: "26% (TRAINS 2020)", india: "26% (pays MFN, no preference)", philippines: "26% (pays MFN, no preference)", ecuador: "26% (pays MFN, no preference)",
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  364: { // Iran: MacMap, tariff year 2020 (HS 2017), line 08039000; "general" tariff, same for all three. NTMs: no data in MacMap.
+    mfn: "26% (MacMap 2020)", india: "26% (general tariff, no preference; MacMap)", philippines: "26% (same; MacMap)", ecuador: "26% (same; MacMap)",
+    ntm_count: "Not reported to MacMap (no NTM data for Iran)",
+    ntm_top: ["SPS: phytosanitary certificate from India's NPPO (standard for fresh fruit; not MacMap data)",
+              "TBT: Persian labelling per importer's contract (no MacMap data; confirm with buyer)",
+              "Licensing: importer's registration and order with Iran's trade system (no MacMap data; payment channel is the real hurdle)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Bandar Abbas, 40ft reefer, ~4–6 days sea (payment channel risk)",
   },
   682: { // Saudi Arabia
@@ -55,8 +59,13 @@ window.ACCESS = {
   },
   // MFN below: WITS/UNCTAD TRAINS applied MFN, HS 080390, partner = world, latest year (fetched 2026-12-04).
   // India / rival rates and NTMs need MacMap (login); null = page shows "not compiled".
-  12: { // Algeria
-    mfn: "30% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  12: { // Algeria: MacMap, tariff year 2022 (HS 2022), line 0803901000; NTM year 2023: 30 product-specific + 17 all-goods
+    mfn: "30% (MacMap 2022)", india: "30% (general tariff, no preference; MacMap)", philippines: "30% (same; MacMap)", ecuador: "30% (same; MacMap)",
+    ntm_count: "47 (30 on bananas + 17 on all goods; MacMap 2023)",
+    ntm_top: ["SPS: A82 testing (8) + A21 residue limits (1) + A41 microbiological criteria (5): lab-tested lots",
+              "TBT: B31 labelling + B6 product identity + A33 packaging (2): French/Arabic labels, approved cartons",
+              "Licensing: B14 import authorisation + C4 import monitoring (2) + G11 advance import deposit (1)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Suez → Algiers, 40ft reefer, ~18–22 days sea",
   },
   156: { // China
@@ -67,9 +76,13 @@ window.ACCESS = {
     mfn: "12.75% avg (lines 3–22.5%, seasonal; TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
     route: "Mundra / JNPT → Singapore → Tokyo / Yokohama, 40ft reefer, ~20–25 days sea; strict quarantine on arrival",
   },
-  524: { // Nepal: MacMap 2026 (HS 2022), line 08039000. NTM top-3 still to add, so Nepal stays unverified.
+  524: { // Nepal: MacMap tariffs 2026 (HS 2022), line 08039000; NTMs = UNCTAD 2012 data, all-goods measures only (line 08030000)
     mfn: "10% (MacMap 2026)", india: "9% (SAFTA preference; MacMap): 1 pt below rivals", philippines: "10% (MFN; MacMap)", ecuador: "10% (MFN; MacMap)",
-    ntm_count: "7 (MacMap 2026)", ntm_top: [null, null, null], remedies: "None (MacMap)",
+    ntm_count: "7, all general import rules (MacMap / UNCTAD, NTM year 2012)",
+    ntm_top: ["SPS: none recorded for bananas in MacMap; standard phytosanitary certificate at the border",
+              "TBT: B800 conformity assessment (1) + B140 TBT import authorisation (1)",
+              "Licensing / finance: G390 foreign-exchange allocation (4) + G400 payment terms (1)"],
+    remedies: "None (MacMap)",
     route: "Jalgaon → Raxaul / Birgunj land border → Kathmandu, reefer truck, ~3–5 days road",
   },
   804: { // Ukraine
