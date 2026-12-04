@@ -43,8 +43,9 @@ window.ACCESS = {
   860: { // Uzbekistan: MacMap, India → Uzbekistan, line 0803901000, tariff year 2021 (HS 2017). Not a WTO member: "general tariff".
     // MacMap: "No data available" for NTMs, so the three rows below are standard fresh-fruit requirements, not MacMap data.
     mfn: "20%, min $0.20/kg = 28.18% AVE (MacMap 2021)",
-    india: "28.18% AVE (general tariff, no preference); the $0.20/kg floor binds at India's ~$0.42/kg ≈ 48% effective",
-    philippines: null, ecuador: null,
+    india: "28.18% AVE (MFN-status general tariff); the $0.20/kg floor binds at India's ~$0.42/kg ≈ 48% effective",
+    philippines: "56.35% AVE (non-MFN: 40%, min $0.40/kg; MacMap): double India's rate",
+    ecuador: "56.35% AVE (non-MFN: 40%, min $0.40/kg; MacMap): double India's rate",
     ntm_count: "Not reported to MacMap (no NTM data for Uzbekistan)",
     ntm_top: ["SPS: phytosanitary certificate from India's NPPO (standard for fresh fruit; not MacMap data)",
               "TBT: labelling and packaging per importer's contract (no MacMap data; confirm with buyer)",
@@ -89,5 +90,5 @@ window.ACCESS[251] = { // France: MacMap 2026 (HS 2022), India → France, line 
   remedies: "None (MacMap)",
   route: "Mundra / JNPT → Suez → Le Havre, 40ft reefer, ~22–26 days sea",
 };
-// Germany: same EU tariff; national NTM count not looked up yet, so it stays unverified
-window.ACCESS[276] = { ...window.ACCESS[251], ntm_count: null, ntm_top: [null, null, null], route: "Mundra / JNPT → Suez → Hamburg, 40ft reefer, ~25–28 days sea" };
+// Germany: MacMap India → Germany 2026 is identical to France (13.56%, same 35 EU measures, no remedies)
+window.ACCESS[276] = { ...window.ACCESS[251], route: "Mundra / JNPT → Suez → Hamburg, 40ft reefer, ~25–28 days sea" };
