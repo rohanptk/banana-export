@@ -67,8 +67,9 @@ window.ACCESS = {
     mfn: "12.75% avg (lines 3–22.5%, seasonal; TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
     route: "Mundra / JNPT → Singapore → Tokyo / Yokohama, 40ft reefer, ~20–25 days sea; strict quarantine on arrival",
   },
-  524: { // Nepal
-    mfn: "10% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  524: { // Nepal: MacMap 2026 (HS 2022), line 08039000. NTM top-3 still to add, so Nepal stays unverified.
+    mfn: "10% (MacMap 2026)", india: "9% (SAFTA preference; MacMap): 1 pt below rivals", philippines: "10% (MFN; MacMap)", ecuador: "10% (MFN; MacMap)",
+    ntm_count: "7 (MacMap 2026)", ntm_top: [null, null, null], remedies: "None (MacMap)",
     route: "Jalgaon → Raxaul / Birgunj land border → Kathmandu, reefer truck, ~3–5 days road",
   },
   804: { // Ukraine
