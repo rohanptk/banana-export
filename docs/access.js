@@ -1,7 +1,7 @@
 // Step 6 market-access evidence, keyed by Comtrade country code.
 // Tariffs: WITS / UNCTAD TRAINS applied rates for HS 080390 (latest year available), fetched 2026-12-03.
 // TRAINS lists no preferential lines for India, Philippines or Ecuador in these markets, so they pay MFN.
-// Iraq: not in TRAINS. Uzbekistan: rate not available. NTMs from MacMap and remedies from WTO I-TIP are still to fill. null = page shows "pending".
+// Tariffs, NTMs and remedies: ITC MacMap lookups (2026-12-04) unless marked TRAINS. A market with any null field cannot lead the plan (see verified() in index.html).
 // Rivals compared: Philippines and Ecuador (top-2 by export similarity to India, see Step 2).
 // Routes are approximate reefer transit times; confirm with a freight forwarder.
 window.ACCESS = {
@@ -66,7 +66,7 @@ window.ACCESS = {
     route: "JNPT → Bandar Abbas, then reefer truck via Turkmenistan (INSTC), ~15–20 days door to door",
   },
   // MFN below: WITS/UNCTAD TRAINS applied MFN, HS 080390, partner = world, latest year (fetched 2026-12-04).
-  // India / rival rates and NTMs need MacMap (login); null = page shows "not compiled".
+  // India / rival rates, NTMs and remedies below: MacMap lookups, 2026-12-04.
   12: { // Algeria: MacMap, tariff year 2022 (HS 2022), line 0803901000; NTM year 2023: 30 product-specific + 17 all-goods
     mfn: "30% (MacMap 2022)", india: "30% (general tariff, no preference; MacMap)", philippines: "30% (same; MacMap)", ecuador: "30% (same; MacMap)",
     ntm_count: "47 (30 on bananas + 17 on all goods; MacMap 2023)",
