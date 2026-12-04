@@ -304,13 +304,13 @@ function update() {
     res.map(([n, x]) => `<tr class="${x.profit === worstP ? "win" : ""}"><td style="white-space:normal">${n}</td><td>${tons(x.kg)}</td><td>${usd(x.rev)}</td><td class="${x.profit >= 0 ? "pos" : "neg"}">${usd(x.profit)}</td></tr>`).join("");
 
   // access
-  const a = A[chosen.code] || {}, P = v => v == null ? '<span class="pending">pending MacMap</span>' : v;
+  const a = A[chosen.code] || {}, P = v => v == null ? '<span class="pending">not compiled (see macmap.org)</span>' : v;
   $("accessBody").innerHTML = `<div class="grid2"><div><h4>Tariff on 0803.90 into ${chosen.name}</h4><table>
     <tr><th>Exporter</th><th>Applied tariff</th></tr><tr><td>MFN</td><td>${P(a.mfn)}</td></tr><tr><td>India (preferential)</td><td>${P(a.india)}</td></tr>
     <tr><td>Philippines</td><td>${P(a.philippines)}</td></tr><tr><td>Ecuador</td><td>${P(a.ecuador)}</td></tr></table>
     <h4>Non-tariff measures</h4><p>Count: ${P(a.ntm_count)}</p><ol>${(a.ntm_top || [null, null, null]).map(x => `<li>${P(x)}</li>`).join("")}</ol>
     <p>Trade remedies: ${P(a.remedies)}</p></div>
-    <div><h4>Logistics route</h4><p>${a.route || '<span class="pending">route to be added</span>'}</p>
+    <div><h4>Logistics route</h4><p>${a.route || '<span class="pending">not compiled</span>'}</p>
     <h4>Key risks</h4><ul><li>Cold-chain break: green-life of 3–4 weeks at 13–14 °C; ripening losses</li><li>Price competition from the Philippines and Ecuador (top ESI rivals)</li><li>Pesticide MRL and SPS rejection at port</li><li>TR4 (Panama disease) supply shock in the sourcing belt</li><li>Payment and currency risk; use LC or ECGC cover</li><li>Policy risk: Iraq, India's biggest banana market, banned banana imports in Feb 2026, so Gulf buyers may face a surge of diverted Indian fruit</li></ul>
     <h4>Alternative plan</h4><p>If ${chosen.name} stalls, redirect containers to <b>${alt.name}</b> (#2 on the scorecard, ${M(alt.imports)} imports, India share ${pct(alt.india_share)})${A[alt.code] ? ": " + A[alt.code].route : ""}.</p></div></div>`;
 

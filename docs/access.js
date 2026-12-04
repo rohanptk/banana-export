@@ -26,7 +26,7 @@ window.ACCESS = {
     route: "Mundra / JNPT → Bandar Abbas, 40ft reefer, ~4–6 days sea (payment channel risk)",
   },
   682: { // Saudi Arabia
-    mfn: "0% (TRAINS 2020)", india: "0% (pays MFN, no preference)", philippines: "0% (pays MFN, no preference)", ecuador: "0% (pays MFN, no preference)",
+    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
     ntm_count: null, ntm_top: [null, null, null], remedies: null,
     route: "Mundra / JNPT → Dammam (Gulf) or Jeddah (Red Sea), 40ft reefer, ~6–10 days sea",
   },
@@ -40,9 +40,41 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Sohar / Muscat, 40ft reefer, ~4–5 days sea",
   },
-  860: { // Uzbekistan
+  860: { // Uzbekistan: TRAINS 2021 lists both lines as "rate not available"
     mfn: null, india: null, philippines: null, ecuador: null,
     ntm_count: null, ntm_top: [null, null, null], remedies: null,
     route: "JNPT → Bandar Abbas, then reefer truck via Turkmenistan (INSTC), ~15–20 days door to door",
   },
+  // MFN below: WITS/UNCTAD TRAINS applied MFN, HS 080390, partner = world, latest year (fetched 2026-12-04).
+  // India / rival rates and NTMs need MacMap (login); null = page shows "not compiled".
+  12: { // Algeria
+    mfn: "30% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Mundra / JNPT → Suez → Algiers, 40ft reefer, ~18–22 days sea",
+  },
+  156: { // China
+    mfn: "10% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Mundra / JNPT → Singapore → Shanghai, 40ft reefer, ~18–22 days sea",
+  },
+  392: { // Japan
+    mfn: "12.75% avg (lines 3–22.5%, seasonal; TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Mundra / JNPT → Singapore → Tokyo / Yokohama, 40ft reefer, ~20–25 days sea; strict quarantine on arrival",
+  },
+  524: { // Nepal
+    mfn: "10% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Jalgaon → Raxaul / Birgunj land border → Kathmandu, reefer truck, ~3–5 days road",
+  },
+  804: { // Ukraine
+    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)", ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Mundra / JNPT → Suez → Bosphorus → Odesa, 40ft reefer, ~22–25 days sea; war-risk insurance",
+  },
+  842: { // USA
+    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)", ntm_count: null, ntm_top: [null, null, null], remedies: null,
+    route: "Mundra / JNPT → Suez → New York / New Jersey, 40ft reefer, ~30–35 days sea; needs controlled-atmosphere reefers",
+  },
 };
+// EU members apply one common tariff (TRAINS 918: MFN 16% ad valorem equivalent of EUR 114/t). Ecuador pays less under the EU–Andean FTA.
+window.ACCESS[251] = { // France
+  mfn: "16% AVE of €114/t (TRAINS 2023, EU)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  route: "Mundra / JNPT → Suez → Le Havre, 40ft reefer, ~22–26 days sea",
+};
+window.ACCESS[276] = { ...window.ACCESS[251], route: "Mundra / JNPT → Suez → Hamburg, 40ft reefer, ~25–28 days sea" }; // Germany
