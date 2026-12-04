@@ -63,7 +63,7 @@ aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
   <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M50 8c3 1 4 4 3 7-2 18-14 34-36 40-5 1-9 0-11-3 14-2 30-12 37-30 2-6 3-11 7-14z" fill="#F5C518" stroke="#8A6A00" stroke-width="2"/><path d="M50 8l3-4 3 2-3 5" fill="#4E7A27"/></svg>
   <div>
     <h1>Fresh Bananas from India: Export Business Model</h1>
-    <p>HS 080390 · All market evidence is from UN Comtrade (<span id="srcyr"></span>). Change the inputs and every tab recalculates.</p>
+    <p>HS 080390 · Data snapshot: UN Comtrade <span id="srcyr"></span> (pulled Nov 2026), tariffs and NTMs from ITC MacMap. Change the inputs and every tab recalculates.</p>
   </div>
 </header>
 <nav role="tablist" aria-label="Plan steps" id="tabs"></nav>
@@ -91,7 +91,7 @@ aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
     <div><h4>India's exports of 0803.90 (USD M)</h4><div id="series"></div>
       <h4>Closest rivals: export similarity index</h4>
       <div class="scroll"><table id="sim"></table></div>
-      <p class="note">ESI = Σ min(India's share, rival's share) over destination markets, ×100. Exporters under $50M are excluded. RCA = (banana share of India's exports) ÷ (banana share of world exports).</p>
+      <p class="note">ESI = Σ min(India's share, rival's share) over destination markets, ×100. Exporters under $50M are excluded. RCA = (banana share of India's exports) ÷ (banana share of world exports). <span id="carriedNote"></span></p>
     </div>
   </div>
 </section>
@@ -204,13 +204,14 @@ const rcaY = Object.keys(E.rca).sort();
 $("edgeKpis").innerHTML = kpis([
   ["India export value " + last.year, M(last.india_value), Math.round(last.india_kg / 1e6) + "k tonnes"],
   ["World share", pct(last.share), "of " + M(last.world_value)],
-  ["World rank", "#" + last.rank, "among " + last.n_reporters + " reporters"],
+  ["World rank", "#" + last.rank + " · #" + last.producer_rank + " producer", "among " + last.n_reporters + " reporters; #" + last.producer_rank + " excl. re-exporters (NL, US, DE, BE, FR)"],
   ["RCA " + rcaY[1], E.rca[rcaY[1]].toFixed(2), "was " + E.rca[rcaY[0]].toFixed(2) + " in " + rcaY[0] + (E.rca[rcaY[1]] > 1 ? " · edge" : "")],
   ["Unit value: India vs world", "$" + last.india_uv.toFixed(2) + " / $" + last.world_uv.toFixed(2), pct(last.india_uv / last.world_uv - 1, 0) + " vs world avg / kg"],
 ]);
+$("carriedNote").textContent = last.carried.length ? `${last.year} has no report yet from ${last.carried.length} exporters (incl. ${last.carried.filter(n => /Viet|Lao|Cameroon/.test(n)).join(", ")}), so their ${last.year - 1} value is carried forward for world total, share and rank. World unit value excludes misreported weights above $3/kg.` : "";
 const maxE = E.top_exporters[0].value;
 $("exporters").innerHTML = "<table>" + E.top_exporters.slice(0, 10).map(t =>
-  `<tr><td>${t.name}${t.re_export ? ' <span class="note">(re-export)</span>' : ""}</td><td><span class="bar ${t.code === 699 ? "in" : ""}" style="width:${110 * t.value / maxE}px"></span></td><td>${(t.value / 1e6).toFixed(0)}</td><td class="note">$${t.uv.toFixed(2)}/kg</td></tr>`).join("") + "</table>";
+  `<tr><td>${t.name}${t.re_export ? ' <span class="note">(re-export)</span>' : ""}${t.carried ? ` <span class="note">(${last.year - 1})</span>` : ""}</td><td><span class="bar ${t.code === 699 ? "in" : ""}" style="width:${110 * t.value / maxE}px"></span></td><td>${(t.value / 1e6).toFixed(0)}</td><td class="note">${t.uv ? "$" + t.uv.toFixed(2) + "/kg" : "—"}</td></tr>`).join("") + "</table>";
 const ser = D.india.series, maxS = Math.max(...Object.values(ser));
 $("series").innerHTML = "<table>" + Object.entries(ser).map(([y, v]) =>
   `<tr><td>${y}</td><td><span class="bar in" style="width:${150 * v / maxS}px"></span></td><td>${(v / 1e6).toFixed(0)}</td></tr>`).join("") + "</table>";
@@ -261,20 +262,22 @@ const num = id => Math.max(0, +$(id).value || 0);  // blank or negative inputs c
 function update() {
   const w = getW();
   CRIT.forEach(c => $("w_" + c.k + "v").textContent = w[c.k]);
-  const r = rank(w), short = r.slice(0, 5), chosen = r[0].m, alt = r[1].m;
+  const r = rank(w), short = r.slice(0, 5), open = r.filter(x => !(A[x.m.code] || {}).blocked);  // banned markets can't be picked
+  const chosen = open[0].m, alt = open[1].m;
   if (chosen.code !== chosenCode) { chosenCode = chosen.code; if (!priceTouched) $("price").value = defaultPrice(chosen); }
   $("npool").textContent = pool.length;
   $("score").innerHTML = "<tr><th>#</th><th>Market</th><th>Imports</th><th>CAGR</th><th>USD/kg</th><th>India share</th><th>Distance</th><th>Score</th></tr>" +
-    r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${i === 0 ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
+    r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${x.m === chosen ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}${(A[x.m.code] || {}).blocked ? ' <span class="neg">import ban</span>' : ""}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
   // robustness: where does each shortlisted market land under every preset?
   const ranks = Object.fromEntries(Object.keys(PRESETS).map(k => [k, rank(PRESETS[k]).map(x => x.m.code)]));
   $("robust").innerHTML = "<tr><th>Market</th><th>Current</th>" + Object.keys(PRESETS).map(k => `<th>${NAMES[k]}</th>`).join("") + "</tr>" +
-    short.map((x, i) => `<tr class="${i === 0 ? "win" : ""}"><td>${x.m.name}</td><td>${i + 1}</td>` + Object.keys(PRESETS).map(k => `<td>${ranks[k].indexOf(x.m.code) + 1}</td>`).join("") + "</tr>").join("");
+    short.map((x, i) => `<tr class="${x.m === chosen ? "win" : ""}"><td>${x.m.name}${(A[x.m.code] || {}).blocked ? ' <span class="neg">(ban)</span>' : ""}</td><td>${i + 1}</td>` + Object.keys(PRESETS).map(k => `<td>${ranks[k].indexOf(x.m.code) + 1}</td>`).join("") + "</tr>").join("");
   const pr = Object.keys(PRESETS).map(k => [k, ranks[k].indexOf(chosen.code) + 1]), worst = Math.max(...pr.map(x => x[1]));
   const held = pr.filter(x => x[1] <= 3).length, weak = pr.filter(x => x[1] > 3).map(x => `${NAMES[x[0]]} (#${x[1]})`);
-  $("robustMsg").innerHTML = worst <= 3 ? `<b>${chosen.name}</b> stays in the top ${worst} under every weight set, so the choice is robust.`
+  const banned = short.filter(x => (A[x.m.code] || {}).blocked).map(x => `${x.m.name} scores in the top 5 but is excluded: ${A[x.m.code].blocked}. `).join("");
+  $("robustMsg").innerHTML = banned + (worst <= 3 ? `<b>${chosen.name}</b> stays in the top ${worst} under every weight set, so the choice is robust.`
     : `<b>${chosen.name}</b> stays in the top 3 under ${held} of ${pr.length} weight sets but slips under ${weak.join(", ")}. ` +
-      `It wins on scale, growth and foothold, not on price per kg. Keep ${alt.name} as co-lead.`;
+      `Its strengths are ${CRIT.filter((c, i) => (c.f(chosen) - range[i][0]) / (range[i][1] - range[i][0]) >= 0.6).map(c => c.label.replace(/ \(.*\)/, "")).join(", ")}. Keep ${alt.name} as co-lead.`);
 
   // volume & money
   const p = { cpw: num("cpw"), weeks: clip(num("weeks"), 1, 52), kgc: num("kgc"), price: num("price"), cost: num("cost"), fixed: num("fixed") };
@@ -308,7 +311,7 @@ function update() {
     <h4>Non-tariff measures</h4><p>Count: ${P(a.ntm_count)}</p><ol>${(a.ntm_top || [null, null, null]).map(x => `<li>${P(x)}</li>`).join("")}</ol>
     <p>Trade remedies: ${P(a.remedies)}</p></div>
     <div><h4>Logistics route</h4><p>${a.route || '<span class="pending">route to be added</span>'}</p>
-    <h4>Key risks</h4><ul><li>Cold-chain break: green-life of 3–4 weeks at 13–14 °C; ripening losses</li><li>Price competition from the Philippines and Ecuador (top ESI rivals)</li><li>Pesticide MRL and SPS rejection at port</li><li>TR4 (Panama disease) supply shock in the sourcing belt</li><li>Payment and currency risk; use LC or ECGC cover</li></ul>
+    <h4>Key risks</h4><ul><li>Cold-chain break: green-life of 3–4 weeks at 13–14 °C; ripening losses</li><li>Price competition from the Philippines and Ecuador (top ESI rivals)</li><li>Pesticide MRL and SPS rejection at port</li><li>TR4 (Panama disease) supply shock in the sourcing belt</li><li>Payment and currency risk; use LC or ECGC cover</li><li>Policy risk: Iraq, India's biggest banana market, banned banana imports in Feb 2026, so Gulf buyers may face a surge of diverted Indian fruit</li></ul>
     <h4>Alternative plan</h4><p>If ${chosen.name} stalls, redirect containers to <b>${alt.name}</b> (#2 on the scorecard, ${M(alt.imports)} imports, India share ${pct(alt.india_share)})${A[alt.code] ? ": " + A[alt.code].route : ""}.</p></div></div>`;
 
   // summary

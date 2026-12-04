@@ -14,69 +14,143 @@
     "world_value": 12045163071.763,
     "share": 0.006301735249972838,
     "rank": 19,
+    "producer_rank": 14,
     "n_reporters": 124,
+    "carried": [],
     "india_uv": 0.43673033007379314,
-    "world_uv": 0.5088742916019452
+    "world_uv": 0.5088510788898981
    },
    {
     "year": 2020,
     "india_value": 100760749.654,
     "india_kg": 212015978.0,
-    "world_value": 12355616799.01,
-    "share": 0.008155056222047409,
+    "world_value": 12388311196.932,
+    "share": 0.008133533946011438,
     "rank": 20,
-    "n_reporters": 116,
+    "producer_rank": 15,
+    "n_reporters": 130,
+    "carried": [
+     "Bhutan",
+     "Brunei Darussalam",
+     "Cabo Verde",
+     "Benin",
+     "Ghana",
+     "Grenada",
+     "Rep. of Moldova",
+     "Montenegro",
+     "Nepal",
+     "Aruba",
+     "Norway",
+     "North Macedonia",
+     "Samoa",
+     "Zambia"
+    ],
     "india_uv": 0.47525073631007186,
-    "world_uv": 0.5027174200033102
+    "world_uv": 0.5019741901452376
    },
    {
     "year": 2021,
     "india_value": 142898630.355,
     "india_kg": 340731109.0,
-    "world_value": 11998606356.07,
-    "share": 0.01190960234166768,
+    "world_value": 12003788861.596,
+    "share": 0.011904460500149155,
     "rank": 17,
-    "n_reporters": 120,
+    "producer_rank": 13,
+    "n_reporters": 127,
+    "carried": [
+     "French Polynesia",
+     "Guyana",
+     "Cura\u00e7ao",
+     "Nigeria",
+     "Saint Lucia",
+     "Tajikistan",
+     "Uruguay"
+    ],
     "india_uv": 0.41938827004786344,
-    "world_uv": 0.5175608617243521
+    "world_uv": 0.5174907376326066
    },
    {
     "year": 2022,
     "india_value": 161808175.185,
     "india_kg": 362364103.473,
-    "world_value": 11837190074.282,
-    "share": 0.013669475117794346,
-    "rank": 15,
-    "n_reporters": 118,
+    "world_value": 12110485670.15,
+    "share": 0.013360998030312344,
+    "rank": 16,
+    "producer_rank": 12,
+    "n_reporters": 128,
+    "carried": [
+     "Brunei Darussalam",
+     "Belarus",
+     "Dominican Rep.",
+     "Grenada",
+     "Japan",
+     "Malta",
+     "Rep. of Moldova",
+     "Russian Federation",
+     "Saudi Arabia",
+     "North Macedonia"
+    ],
     "india_uv": 0.44653477989178486,
-    "world_uv": 0.529045928349243
+    "world_uv": 0.5310000092032401
    },
    {
     "year": 2023,
     "india_value": 250674371.867,
     "india_kg": 499131233.0,
-    "world_value": 12988122498.638,
-    "share": 0.019300277764802955,
+    "world_value": 12988133199.675,
+    "share": 0.01930026186313462,
     "rank": 10,
-    "n_reporters": 121,
+    "producer_rank": 7,
+    "n_reporters": 129,
+    "carried": [
+     "Cabo Verde",
+     "Cuba",
+     "Benin",
+     "French Polynesia",
+     "Montenegro",
+     "Nepal",
+     "Togo",
+     "Zambia"
+    ],
     "india_uv": 0.5022213704406673,
-    "world_uv": 0.5478570870278938
+    "world_uv": 0.5476482242230027
    },
    {
     "year": 2024,
     "india_value": 352920802.459,
     "india_kg": 763863642.0,
-    "world_value": 12583131819.321,
-    "share": 0.02804713544501706,
+    "world_value": 13093019462.339,
+    "share": 0.02695488259787193,
     "rank": 8,
-    "n_reporters": 111,
+    "producer_rank": 6,
+    "n_reporters": 129,
+    "carried": [
+     "Bhutan",
+     "Brunei Darussalam",
+     "Burundi",
+     "Cameroon",
+     "Dominica",
+     "Ethiopia",
+     "Gabon",
+     "Iran",
+     "Lao People's Dem. Rep.",
+     "Rep. of Moldova",
+     "Aruba",
+     "Papua New Guinea",
+     "Saint Vincent and the Grenadines",
+     "Viet Nam",
+     "Eswatini",
+     "Tonga",
+     "United Arab Emirates",
+     "Burkina Faso"
+    ],
     "india_uv": 0.4620206841301657,
-    "world_uv": 0.5774673946546944
+    "world_uv": 0.5607249481758393
    }
   ],
   "rca": {
    "2019": 0.33815785062459613,
-   "2024": 1.3539161280754861
+   "2024": 1.3561226988453239
   },
   "top_exporters": [
    {
@@ -85,7 +159,8 @@
     "value": 3353916093.312,
     "kg": 5706035459.68,
     "uv": 0.5877839556048063,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 608,
@@ -93,7 +168,8 @@
     "value": 1231120315.0,
     "kg": 2329189945.04,
     "uv": 0.5285615789393499,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 188,
@@ -101,7 +177,8 @@
     "value": 1201542538.52,
     "kg": 2227058480.09,
     "uv": 0.5395199763552878,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 170,
@@ -109,7 +186,8 @@
     "value": 1084901495.67,
     "kg": 2145748004.41,
     "uv": 0.5056052683913865,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 320,
@@ -117,7 +195,8 @@
     "value": 1015109976.0,
     "kg": 2836086911.0,
     "uv": 0.35792625820556173,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 528,
@@ -125,7 +204,8 @@
     "value": 832992521.685,
     "kg": 798527189.0,
     "uv": 1.043161126082834,
-    "re_export": true
+    "re_export": true,
+    "carried": false
    },
    {
     "code": 842,
@@ -133,7 +213,8 @@
     "value": 500161809.0,
     "kg": 588592254.0,
     "uv": 0.8497594142650746,
-    "re_export": true
+    "re_export": true,
+    "carried": false
    },
    {
     "code": 699,
@@ -141,7 +222,17 @@
     "value": 352920802.459,
     "kg": 763863642.0,
     "uv": 0.4620206841301657,
-    "re_export": false
+    "re_export": false,
+    "carried": false
+   },
+   {
+    "code": 704,
+    "name": "Viet Nam",
+    "value": 309890386.002,
+    "kg": 0,
+    "uv": null,
+    "re_export": false,
+    "carried": true
    },
    {
     "code": 276,
@@ -149,7 +240,8 @@
     "value": 273514170.763,
     "kg": 311633680.658,
     "uv": 0.8776784659010143,
-    "re_export": true
+    "re_export": true,
+    "carried": false
    },
    {
     "code": 340,
@@ -157,7 +249,8 @@
     "value": 230343291.31,
     "kg": 464466264.56,
     "uv": 0.49593115557748785,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 384,
@@ -165,7 +258,8 @@
     "value": 228474917.373,
     "kg": 367378642.0,
     "uv": 0.6219058248165662,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 484,
@@ -173,7 +267,8 @@
     "value": 212612984.0,
     "kg": 364834603.0,
     "uv": 0.582765401778515,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 214,
@@ -181,7 +276,8 @@
     "value": 182505428.764,
     "kg": 255231449.92,
     "uv": 0.715058543221083,
-    "re_export": false
+    "re_export": false,
+    "carried": false
    },
    {
     "code": 104,
@@ -189,15 +285,8 @@
     "value": 171201498.981,
     "kg": 18162160.0,
     "uv": 9.426274131546029,
-    "re_export": false
-   },
-   {
-    "code": 251,
-    "name": "France",
-    "value": 170055285.71,
-    "kg": 199349720.336,
-    "uv": 0.8530500339974152,
-    "re_export": true
+    "re_export": false,
+    "carried": false
    }
   ],
   "similarity": [

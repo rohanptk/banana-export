@@ -39,6 +39,14 @@ for e in EXPORTERS:
 
 exp_world = {y: by_reporter(f"exp_world_{y}") for y in YEARS}
 imp_world = {y: by_reporter(f"imp_world_{y}") for y in YEARS}
+# Late reporters (e.g. Viet Nam, Lao PDR, Cameroon have no 2024 file yet) carry their previous year forward,
+# so India's share and rank are not flattered by missing rivals.
+carried = defaultdict(list)
+for y in YEARS[1:]:
+    for c, vk in exp_world[y - 1].items():
+        if c not in exp_world[y] and c not in carried[y - 1] and vk[0] > 0:  # one year only
+            exp_world[y][c] = vk
+            carried[y].append(c)
 
 
 def latest(e):
@@ -50,7 +58,7 @@ def latest(e):
 def world_exports(y):
     ex = exp_world[y]
     v = sum(a for a, _ in ex.values())
-    vk = [(a, k) for a, k in ex.values() if k > 0]
+    vk = [(a, k) for a, k in ex.values() if k > 0 and a / k < 3]  # >$3/kg = weight misreport (Myanmar 2024: $9.43/kg)
     return v, sum(a for a, _ in vk) / sum(k for _, k in vk)
 
 
@@ -61,8 +69,10 @@ for y in YEARS:
     wv, wuv = world_exports(y)
     iv, ik = exp_world[y][INDIA]
     ranked = sorted(exp_world[y], key=lambda c: -exp_world[y][c][0])
+    producers = [c for c in ranked if c not in RE_EXPORTERS]
     edge_years.append(dict(year=y, india_value=iv, india_kg=ik, world_value=wv, share=iv / wv,
-                           rank=ranked.index(INDIA) + 1, n_reporters=len(ranked),
+                           rank=ranked.index(INDIA) + 1, producer_rank=producers.index(INDIA) + 1, n_reporters=len(ranked),
+                           carried=[names.get(c, str(c)) for c in carried[y]],
                            india_uv=iv / ik, world_uv=wuv))
 
 rca = {}
@@ -75,7 +85,7 @@ for y in (Y0, Y1):
 
 ly = Y1 if exp_world[Y1] else Y1 - 1
 top_exporters = [dict(code=c, name=names.get(c, str(c)), value=v, kg=k, uv=v / k if k else None,
-                      re_export=c in RE_EXPORTERS)
+                      re_export=c in RE_EXPORTERS, carried=c in carried[ly])
                  for c, (v, k) in sorted(exp_world[ly].items(), key=lambda t: -t[1][0])[:15]]
 
 
@@ -169,7 +179,7 @@ OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(json.dumps(data, indent=1))
 OUT.with_suffix(".js").write_text("window.DATA = " + json.dumps(data) + ";")  # lets index.html work from file:// too
 print(f"wrote {OUT}: {len(pool)} markets, latest edge year {edge_years[-1]['year']}")
-for k in ("year", "india_value", "share", "rank", "india_uv", "world_uv"):
+for k in ("year", "india_value", "share", "rank", "producer_rank", "carried", "india_uv", "world_uv"):
     print(" ", k, edge_years[-1][k])
 print("  RCA", rca)
 print("  similarity", [(s["name"], s["esi"]) for s in similarity[:6]])

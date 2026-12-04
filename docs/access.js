@@ -6,6 +6,9 @@
 // Routes are approximate reefer transit times; confirm with a freight forwarder.
 window.ACCESS = {
   368: { // Iraq: no tariff or NTM data in MacMap or TRAINS (checked 2026-12-03); not a WTO member
+    // Iraq Ministry of Agriculture banned banana imports (with 14 other crops) on 9 Feb 2026, no end date:
+    // freshplaza.com/article/9809105 and shafaq.com "Iraq halts import of over 10 crops" (both 2026-02-09).
+    blocked: "Import ban on bananas since 9 Feb 2026 (Iraq Ministry of Agriculture)",
     mfn: "not reported to MacMap/TRAINS", india: "not reported", philippines: "not reported", ecuador: "not reported",
     ntm_count: "not reported to MacMap", ntm_top: ["Phytosanitary certificate from exporting country (standard for fresh fruit)", "Pesticide residue limits: use Oman/GCC MRLs as proxy", "Import permit via Ministry of Agriculture: confirm with importer"],
     remedies: "None recorded (Iraq is not a WTO member)",
