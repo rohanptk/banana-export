@@ -16,8 +16,12 @@ window.ACCESS = {
   },
   784: { // United Arab Emirates
     // MacMap India→UAE: MFN 0%, no remedies, 115 measures. Rivals: MFN is already 0%, so no rival can pay less.
-    mfn: "0% (MacMap)", india: "0% (MFN)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
-    ntm_count: "115 (MacMap)", ntm_top: [null, null, null], remedies: "None (MacMap)",
+    mfn: "0% (MacMap 2026)", india: "0% (MFN)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
+    ntm_count: "115 (106 on bananas + 9 on all goods; MacMap, NTM year 2020)",
+    ntm_top: ["SPS: A820 testing (13) + A210 residue limits (7): lab-tested, MRL-compliant fruit",
+              "TBT: A310/B310 labelling (7 + 1) + A330 packaging (4): Arabic labels, approved cartons",
+              "Licensing: A140 SPS import authorisation (5) + C400 import monitoring (1) + C100 pre-shipment inspection (1)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Jebel Ali, 40ft reefer, ~4–6 days sea; re-export hub for GCC",
   },
   364: { // Iran: MacMap, tariff year 2020 (HS 2017), line 08039000; "general" tariff, same for all three. NTMs: no data in MacMap.
@@ -29,9 +33,13 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Bandar Abbas, 40ft reefer, ~4–6 days sea (payment channel risk)",
   },
-  682: { // Saudi Arabia
-    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
-    ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  682: { // Saudi Arabia: MacMap 2026 (HS 2022), line 080390000001; NTM year 2020 (92 product + 15 all goods)
+    mfn: "0% (MacMap 2026)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
+    ntm_count: "107 (92 on bananas + 15 on all goods; MacMap, NTM year 2020)",
+    ntm_top: ["SPS: A820 testing (12) + A210 residue limits (5) + A830 certification (7): tested, certified lots",
+              "TBT: A310 labelling (6) + A330 packaging (3): Arabic labels, approved cartons",
+              "Licensing: A140 SPS import authorisation (4) + C400 import monitoring (1) + G320 bank authorisation (2)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Dammam (Gulf) or Jeddah (Red Sea), 40ft reefer, ~6–10 days sea",
   },
   512: { // Oman
@@ -68,12 +76,17 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Suez → Algiers, 40ft reefer, ~18–22 days sea",
   },
-  156: { // China
-    mfn: "10% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  156: { // China: MacMap 2026 (HS 2022), line 0803900000; NTM year 2016 (87 product + 7 all goods). India's own rate still to add (#19).
+    mfn: "10% (MacMap 2026)", india: null, philippines: "0% (ASEAN–China FTA; MacMap): 10 pts below MFN", ecuador: "7% (China–Ecuador FTA; MacMap)",
+    ntm_count: "94 (87 on bananas + 7 on all goods; MacMap / UNCTAD, NTM year 2016)",
+    ntm_top: ["SPS: A860 quarantine (5) + A840 inspection (5) + A120 approved-origin list (1): India must be on China's approved list",
+              "TBT: B310 labelling (9) + B830 certification (7): Chinese labels, certified lots",
+              "Licensing: A140 SPS import authorisation (5) + E100 non-automatic import licence (4)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Singapore → Shanghai, 40ft reefer, ~18–22 days sea",
   },
-  392: { // Japan: MacMap 2026 (HS 2022), line 080390100A = fresh bananas imported 1 Apr–30 Sep; NTMs UNCTAD 2016. Ecuador rate still to add.
-    mfn: "20% Apr–Sep line (MacMap 2026)", india: "10% (India–Japan CEPA preference; MacMap): half of MFN", philippines: "0–10% (trade-agreement preference; MacMap)", ecuador: null,
+  392: { // Japan: MacMap 2026 (HS 2022), line 080390100A = fresh bananas imported 1 Apr–30 Sep; NTMs UNCTAD 2016.
+    mfn: "20% Apr–Sep line (MacMap 2026)", india: "10% (India–Japan CEPA preference; MacMap): half of MFN", philippines: "0–10% (trade-agreement preference; MacMap)", ecuador: "10% (preference; MacMap)",
     ntm_count: "13 (MacMap / UNCTAD, NTM year 2016)",
     ntm_top: ["SPS: A210 residue limits (1) + A860 quarantine (1) + A420 hygiene (2): MRL-compliant, quarantine-cleared fruit",
               "TBT: B310 labelling (3) + A310 labelling (2): Japanese labels",
@@ -90,12 +103,22 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Jalgaon → Raxaul / Birgunj land border → Kathmandu, reefer truck, ~3–5 days road",
   },
-  804: { // Ukraine
-    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)", ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  804: { // Ukraine: MacMap 2025 (HS 2022), line 0803901000. NTMs: no data in MacMap.
+    mfn: "0% (MacMap 2025)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
+    ntm_count: "Not reported to MacMap (no NTM data for Ukraine)",
+    ntm_top: ["SPS: phytosanitary certificate from India's NPPO (standard for fresh fruit; not MacMap data)",
+              "TBT: Ukrainian-language labelling per importer's contract (no MacMap data; confirm with buyer)",
+              "Licensing: none recorded in MacMap; customs declaration by importer"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Suez → Bosphorus → Odesa, 40ft reefer, ~22–25 days sea; war-risk insurance",
   },
-  842: { // USA
-    mfn: "0% (TRAINS 2023)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)", ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  842: { // USA: MacMap 2026 (HS 2022), line 08039000; NTM year 2018 (52 product + 7 all goods)
+    mfn: "0% (MacMap 2026)", india: "0% (MFN is 0%, no rival can pay less)", philippines: "0% (MFN)", ecuador: "0% (MFN)",
+    ntm_count: "59 (52 on bananas + 7 on all goods; MacMap, NTM year 2018)",
+    ntm_top: ["SPS: A530 fumigation (4) + A510 cold/heat treatment (2) + A520 irradiation (1) + A220 restricted substances (10)",
+              "TBT: B310 labelling (4) + B330 packaging (2)",
+              "Licensing: A140 SPS import permit (3) + A150 importer authorisation (1); A120 geographic eligibility (2)"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Suez → New York / New Jersey, 40ft reefer, ~30–35 days sea; needs controlled-atmosphere reefers",
   },
 };
