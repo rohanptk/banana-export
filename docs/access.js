@@ -76,8 +76,8 @@ window.ACCESS = {
     remedies: "None (MacMap)",
     route: "Mundra / JNPT → Suez → Algiers, 40ft reefer, ~18–22 days sea",
   },
-  156: { // China: MacMap 2026 (HS 2022), line 0803900000; NTM year 2016 (87 product + 7 all goods). India's own rate still to add (#19).
-    mfn: "10% (MacMap 2026)", india: null, philippines: "0% (ASEAN–China FTA; MacMap): 10 pts below MFN", ecuador: "7% (China–Ecuador FTA; MacMap)",
+  156: { // China: MacMap 2026 (HS 2022), line 0803900000; NTM year 2016 (87 product + 7 all goods).
+    mfn: "10% (MacMap 2026)", india: "6.9% (preferential; MacMap): 0.1 pt below Ecuador, 6.9 pts above the Philippines", philippines: "0% (ASEAN–China FTA; MacMap): 10 pts below MFN", ecuador: "7% (China–Ecuador FTA; MacMap)",
     ntm_count: "94 (87 on bananas + 7 on all goods; MacMap / UNCTAD, NTM year 2016)",
     ntm_top: ["SPS: A860 quarantine (5) + A840 inspection (5) + A120 approved-origin list (1): India must be on China's approved list",
               "TBT: B310 labelling (9) + B830 certification (7): Chinese labels, certified lots",
