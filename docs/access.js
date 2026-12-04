@@ -72,8 +72,13 @@ window.ACCESS = {
     mfn: "10% (TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
     route: "Mundra / JNPT → Singapore → Shanghai, 40ft reefer, ~18–22 days sea",
   },
-  392: { // Japan
-    mfn: "12.75% avg (lines 3–22.5%, seasonal; TRAINS 2023)", india: null, philippines: null, ecuador: null, ntm_count: null, ntm_top: [null, null, null], remedies: null,
+  392: { // Japan: MacMap 2026 (HS 2022), line 080390100A = fresh bananas imported 1 Apr–30 Sep; NTMs UNCTAD 2016. Ecuador rate still to add.
+    mfn: "20% Apr–Sep line (MacMap 2026)", india: "10% (India–Japan CEPA preference; MacMap): half of MFN", philippines: "0–10% (trade-agreement preference; MacMap)", ecuador: null,
+    ntm_count: "13 (MacMap / UNCTAD, NTM year 2016)",
+    ntm_top: ["SPS: A210 residue limits (1) + A860 quarantine (1) + A420 hygiene (2): MRL-compliant, quarantine-cleared fruit",
+              "TBT: B310 labelling (3) + A310 labelling (2): Japanese labels",
+              "Entry formalities: C300 specified port of entry (1); no import licence recorded"],
+    remedies: "None (MacMap)",
     route: "Mundra / JNPT → Singapore → Tokyo / Yokohama, 40ft reefer, ~20–25 days sea; strict quarantine on arrival",
   },
   524: { // Nepal: MacMap tariffs 2026 (HS 2022), line 08039000; NTMs = UNCTAD 2012 data, all-goods measures only (line 08030000)
