@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indian Banana Export Plan</title>
 <style>
-:root{--bg:#FFF8E1;--card:#fff;--ink:#3E2C14;--mute:#7A6440;--line:#F0E2B6;--acc:#F5C518;--acc-ink:#8A6A00;--green:#4E7A27;--bad:#A0442A;--hi:#FFF1B8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}}
-:root[data-theme=dark]{--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}
+:root{--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--bg:#FFF8E1;--card:#fff;--ink:#3E2C14;--mute:#7A6440;--line:#F0E2B6;--acc:#F5C518;--acc-ink:#8A6A00;--green:#4E7A27;--bad:#A0442A;--hi:#FFF1B8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}}
+:root[data-theme=dark]{--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--bg:#1C160C;--card:#261E10;--ink:#F6EBD0;--mute:#C2AE85;--line:#3D3118;--acc:#F5C518;--acc-ink:#F5C518;--green:#9CCB6A;--bad:#E58A6E;--hi:#3A2E12}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -56,6 +56,18 @@ aside dl{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 10px}
 aside dt{color:var(--mute)}aside dd{margin:0;text-align:right;font-weight:700}
 aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
 @media (max-width:999px){aside{padding:12px 16px}aside dl{grid-template-columns:auto 1fr auto 1fr;gap:4px 10px;font-size:14px}aside dd{text-align:left}aside .foot{display:none}}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.drv{display:grid;grid-template-columns:minmax(100px,190px) minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13.5px;margin:6px 0 18px}
+.drv .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drv .nm.lead{font-weight:700}
+.drv .stk{display:flex;height:14px}.drv .stk span{flex:none;height:100%;margin-right:2px;border-radius:2px;transition:width .25s ease-out}
+.drv .stk b{flex:none;margin-left:6px;font-weight:400;font-size:12.5px;line-height:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.bullet{position:relative;height:24px;margin:18px 0 6px}
+.bullet div{position:absolute;transition:width .25s ease-out,left .25s ease-out,background-color .25s}
+.bullet .track{left:0;top:0;bottom:0;background:var(--line);border-radius:4px}
+.bullet .fill{left:0;top:6px;height:12px;border-radius:4px}
+.bullet .tick{top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+#beChart svg{width:100%;height:auto;display:block;font-size:12px}
 .flag{padding:8px 12px;border-radius:8px;background:var(--hi);border-left:4px solid var(--acc);margin-top:10px;font-size:13.5px}
 </style>
 </head>
@@ -107,6 +119,8 @@ aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
       <div><button data-p="base">Base weights</button><button data-p="premium">Alt A: premium price</button><button data-p="foothold">Alt B: foothold first</button><button data-p="volume">Alt C: big &amp; growing</button></div>
     </div>
   </div>
+  <h4>What drives each score: top 10, redrawn as you move the weights</h4>
+  <div class="drv" id="drivers"></div>
   <div class="scroll"><table id="score"></table></div>
   <p class="note">Market size = larger of the importer's reported imports and mirror data (exporters' shipments to it), because Iraq, Iran and the UAE under-report. * = growth base and latest year come from different sources. Highlighted rows = shortlist of 5.</p>
   <h4>Robustness: rank of the shortlist under alternative weights</h4>
@@ -128,6 +142,9 @@ aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
     </div>
     <div class="kpis" id="volKpis" style="align-content:start"></div>
   </div>
+  <h4>Bottom-up volume vs top-down ceiling</h4>
+  <div class="bullet" id="volBar"><div class="track"></div><div class="fill"></div><div class="tick"></div></div>
+  <div class="bl"><span id="volBarL"></span><span id="volBarR"></span></div>
   <div class="flag" id="volMsg"></div>
 </section>
 
@@ -142,6 +159,8 @@ aside .big{grid-column:1/-1;font-size:22px;text-align:left;color:var(--acc-ink)}
     </div>
     <div class="kpis" id="moneyKpis" style="align-content:start"></div>
   </div>
+  <h4>Profit vs containers shipped: base plan and stress scenarios</h4>
+  <div id="beChart"></div>
   <h4>Stress test</h4>
   <div class="scroll"><table id="stress"></table></div>
 </section>
@@ -236,11 +255,14 @@ function rank(w) {
   return pool.map(m => ({ m, s: CRIT.reduce((s, c, i) => s + w[c.k] / tot * (c.f(m) - range[i][0]) / (range[i][1] - range[i][0]), 0) }))
     .sort((a, b) => b.s - a.s);
 }
-$("weights").innerHTML = CRIT.map(c => `<label class="row" for="w_${c.k}"><span>${c.label}</span><b id="w_${c.k}v"></b></label><input type="range" id="w_${c.k}" min="0" max="100" step="5">`).join("");
+$("weights").innerHTML = CRIT.map((c, i) => `<label class="row" for="w_${c.k}"><span><span class="sw" style="background:var(--c${i + 1})"></span>${c.label}</span><b id="w_${c.k}v"></b></label><input type="range" id="w_${c.k}" min="0" max="100" step="5">`).join("");
 const setW = w => CRIT.forEach(c => $("w_" + c.k).value = w[c.k]);
 const getW = () => Object.fromEntries(CRIT.map(c => [c.k, +$("w_" + c.k).value]));
 document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { setW(PRESETS[b.dataset.p]); update(); });
 setW(PRESETS.base);
+// score-driver rows are built once and updated in place, so widths animate as sliders move (track width = score 1.0)
+$("drivers").innerHTML = Array.from({ length: 10 }, () => `<div class="nm"></div><div class="stk">${CRIT.map((c, i) => `<span style="background:var(--c${i + 1})"></span>`).join("")}<b></b></div>`).join("");
+const drvRows = [...$("drivers").querySelectorAll(".stk")];
 
 // ---------- Step 4/5: plan maths ----------
 function plan(p) {
@@ -264,6 +286,37 @@ const ACCESS_KEYS = ["mfn", "india", "philippines", "ecuador", "ntm_count", "rem
 const verified = m => { const a = A[m.code]; return !!a && !a.blocked && ACCESS_KEYS.every(k => a[k] != null) && (a.ntm_top || []).every(x => x != null) && (a.ntm_top || []).length === 3; };
 const num = id => Math.max(0, +$(id).value || 0);  // blank or negative inputs count as 0
 
+// Profit is a straight line in containers shipped: c × kg/container × (price − cost) − fixed. One line per SCEN row.
+function drawBreakEven(p, beC) {
+  const W = 640, H = 250, L = 58, R = 92, T = 14, B = 34;
+  const ln = SCEN.map(([n, s]) => { const pr = p.price * (s.price || 1), co = p.cost * (s.cost || 1);
+    return { n, c: p.cpw * (s.vol || 1) * p.weeks, f: c => c * p.kgc * (pr - co) - p.fixed }; });
+  const xMax = 1.15 * Math.max(ln[0].c, ok(beC) ? beC : 0, 1);
+  const ys = ln.flatMap(l => [l.f(0), l.f(xMax), l.f(l.c)]).concat(0);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.08 || 1; y0 -= pad; y1 += pad;
+  const X = c => L + (W - L - R) * c / xMax, Y = v => T + (H - T - B) * (y1 - v) / (y1 - y0);
+  const ticks = (a, b) => { const raw = (b - a) / 4, m = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(k => k * m).find(k => k >= raw), o = [];
+    for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) o.push(v); return o; };
+  const k$ = v => Math.abs(v) < 500 ? "$0" : (v < 0 ? "−$" : "$") + Math.abs(v / 1000).toFixed(0) + "k";
+  let g = ticks(y0, y1).map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" fill="var(--mute)">${k$(v)}</text>`).join("");
+  g += ticks(0, xMax).map(c => `<text x="${X(c)}" y="${H - B + 18}" text-anchor="middle" fill="var(--mute)">${Math.round(c)}</text>`).join("");
+  g += `<text x="${(L + W - R) / 2}" y="${H - 2}" text-anchor="middle" fill="var(--mute)">containers shipped in year 1</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/>`;
+  ln.slice(1).forEach((l, i) => { g += `<line x1="${X(0)}" y1="${Y(l.f(0))}" x2="${X(l.c)}" y2="${Y(l.f(l.c))}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 3"/>` +
+    `<circle cx="${X(l.c)}" cy="${Y(l.f(l.c))}" r="4" fill="var(--mute)" stroke="var(--card)" stroke-width="2"><title>${l.n}: ${usd(l.f(l.c))} at ${Math.round(l.c)} containers</title></circle>` +
+    `<text x="${X(l.c) + 8}" y="${Y(l.f(l.c)) + 4}" fill="var(--mute)">S${i + 1} ${k$(l.f(l.c))}</text>`; });
+  const b = ln[0];
+  g += `<line x1="${X(0)}" y1="${Y(b.f(0))}" x2="${X(xMax)}" y2="${Y(b.f(xMax))}" stroke="var(--green)" stroke-width="1" opacity=".35"/>` +
+    `<line x1="${X(0)}" y1="${Y(b.f(0))}" x2="${X(b.c)}" y2="${Y(b.f(b.c))}" stroke="var(--green)" stroke-width="2.5"/>` +
+    `<circle cx="${X(b.c)}" cy="${Y(b.f(b.c))}" r="5" fill="var(--green)" stroke="var(--card)" stroke-width="2"><title>Base plan: ${usd(b.f(b.c))} at ${Math.round(b.c)} containers</title></circle>` +
+    `<text x="${X(b.c) + 9}" y="${Y(b.f(b.c)) + 4}" fill="var(--ink)" font-weight="700">Plan ${k$(b.f(b.c))}</text>`;
+  g += ok(beC) ? `<circle cx="${X(beC)}" cy="${Y(0)}" r="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"><title>Break-even: ${beC.toFixed(1)} containers</title></circle>` +
+      (X(beC) > 120 ? `<text x="${X(beC) - 10}" y="${Y(0) - 10}" text-anchor="end"` : `<text x="${X(beC) + 10}" y="${Y(0) + 18}"`) + ` fill="var(--ink)">break-even ${beC.toFixed(1)}</text>`
+    : "";
+  $("beChart").innerHTML = (ok(beC) ? "" : '<p class="neg" style="margin:0 0 4px">No break-even: price is at or below cost, so every container adds to the loss.</p>') + `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profit against containers shipped for the base plan and three stress scenarios">${g}</svg>` +
+    `<p class="note">Green = base plan (faint line: if you shipped more). Dashed = stress scenarios S1–S3 from the table below; each dot is that scenario's year-1 volume. Hover a dot for the exact figure.</p>`;
+}
+
 function update() {
   const w = getW();
   CRIT.forEach(c => $("w_" + c.k + "v").textContent = w[c.k]);
@@ -274,6 +327,14 @@ function update() {
   $("npool").textContent = pool.length;
   $("score").innerHTML = "<tr><th>#</th><th>Market</th><th>Imports</th><th>CAGR</th><th>USD/kg</th><th>India share</th><th>Distance</th><th>Score</th></tr>" +
     r.map((x, i) => `<tr class="${i < 5 ? "top" : ""} ${x.m === chosen ? "win" : ""}"><td>${i + 1}</td><td style="text-align:left">${x.m.name}${x.m.source === "mirror" ? ' <span class="note">(mirror)</span>' : ""}${(A[x.m.code] || {}).blocked ? ' <span class="neg">import ban</span>' : verified(x.m) ? "" : ' <span class="note">access not verified</span>'}</td><td>${M(x.m.imports)}</td><td>${pct(x.m.cagr)}${x.m.source0 !== x.m.source ? "*" : ""}</td><td>$${x.m.uv.toFixed(2)}</td><td>${pct(x.m.india_share)}</td><td>${x.m.dist_km.toLocaleString("en-US")} km</td><td>${x.s.toFixed(3)}</td></tr>`).join("");
+  const wt = CRIT.reduce((s, c) => s + w[c.k], 0) || 1;
+  r.slice(0, 10).forEach((x, j) => {
+    const stk = drvRows[j], nm = stk.previousElementSibling, ac = A[x.m.code] || {};
+    nm.innerHTML = x.m.name + (ac.blocked ? ' <span class="neg">ban</span>' : verified(x.m) ? "" : ' <span class="note">not verified</span>');
+    nm.classList.toggle("lead", x.m === chosen); stk.lastElementChild.textContent = x.s.toFixed(3);
+    CRIT.forEach((c, i) => { const v = Math.max(0, w[c.k] / wt * (c.f(x.m) - range[i][0]) / (range[i][1] - range[i][0])), sp = stk.children[i];
+      sp.style.width = `calc(${v} * (100% - 56px))`; sp.style.marginRight = v > 0.001 ? "2px" : "0"; sp.title = `${c.label}: ${v.toFixed(3)} of ${x.s.toFixed(3)}`; });
+  });
   // robustness: where does each shortlisted market land under every preset?
   const ranks = Object.fromEntries(Object.keys(PRESETS).map(k => [k, rank(PRESETS[k]).map(x => x.m.code)]));
   $("robust").innerHTML = "<tr><th>Market</th><th>Current</th>" + Object.keys(PRESETS).map(k => `<th>${NAMES[k]}</th>`).join("") + "</tr>" +
@@ -299,6 +360,12 @@ function update() {
     : base.kg <= tdKg ? `✔ Bottom-up volume is within the top-down ceiling (${pct(base.kg / tdKg, 0)} of it). The plan is credible.`
     : `✖ Bottom-up volume is <b>${(base.kg / tdKg).toFixed(1)}×</b> the top-down ceiling. Cut containers/weeks or justify a higher share.`;
 
+  const vMax = Math.max(base.kg, tdKg) * 1.05 || 1, over = base.kg > tdKg, vb = $("volBar").children;
+  vb[0].style.width = 100 * tdKg / vMax + "%"; vb[2].style.left = `calc(${100 * tdKg / vMax}% - 1px)`;
+  vb[1].style.width = 100 * base.kg / vMax + "%"; vb[1].style.background = over ? "var(--bad)" : "var(--green)";
+  $("volBarL").textContent = "Bottom-up: " + tons(base.kg) + (over && tdKg ? `, ${(base.kg / tdKg).toFixed(1)}× the ceiling` : "");
+  $("volBarR").textContent = "Top-down ceiling (tick): " + tons(tdKg);
+
   const beC = p.kgc ? base.beKg / p.kgc : Infinity, beOk = ok(beC);
   $("moneyKpis").innerHTML = kpis([
     ["Margin per kg", "$" + (p.price - p.cost).toFixed(2), p.price ? pct((p.price - p.cost) / p.price, 0) + " of price" : "—"],
@@ -307,6 +374,7 @@ function update() {
   ]);
   const res = SCEN.map(([n, s]) => [n, plan({ ...p, price: p.price * (s.price || 1), cost: p.cost * (s.cost || 1), cpw: p.cpw * (s.vol || 1) })]);
   const worstP = Math.min(...res.map(x => x[1].profit));
+  drawBreakEven(p, beC);
   $("stress").innerHTML = "<tr><th>Scenario</th><th>Volume</th><th>Revenue</th><th>Profit</th></tr>" +
     res.map(([n, x]) => `<tr class="${x.profit === worstP ? "win" : ""}"><td style="white-space:normal">${n}</td><td>${tons(x.kg)}</td><td>${usd(x.rev)}</td><td class="${x.profit >= 0 ? "pos" : "neg"}">${usd(x.profit)}</td></tr>`).join("");
 
